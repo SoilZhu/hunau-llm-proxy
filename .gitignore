@@ -1,0 +1,23 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+**/ephemeral/
+.idea/
+.vscode/
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+bench_out/
+
+# Local secrets & runtime data
+session.json
+settings.json
+.env
+*.log
+
+# Compiled binaries
+proxy/hunau-llm-proxy
+proxy/hunau-llm-proxy.exe
