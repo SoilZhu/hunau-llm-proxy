@@ -1,6 +1,6 @@
 # hunau-llm-proxy
 
-把[湖南农业大学本地部署的 LLM（Dify 网页版）](https://deepseek.hunau.edu.cn)套成 OpenAI `/v1` 接口，支持直连 / WebVPN 自动切换。
+把湖南农业大学本地部署的 LLM[（https://deepseek.hunau.edu.cn)](https://deepseek.hunau.edu.cn)套成 OpenAI `/v1` 接口，支持直连 / WebVPN 自动切换。
 
 模型名：`hunau-llm`。
 
@@ -9,6 +9,10 @@
 本仓库不是 ChillEast 项目的一部分。
 
 ![GUI 界面](docs/gui-overview.png)
+
+## 运行
+
+不懂命令行？去 [Releases](https://github.com/SoilZhu/hunau-llm-proxy/releases) 下载安装包。
 
 ## 模型实测限制
 
@@ -25,10 +29,6 @@
 
 - `proxy/` — 纯 Dart 代理和命令行入口
 - `gui/` — Flutter Desktop 界面（记住密码走系统钥匙串，配置在 `~/.config/hunau-llm-proxy/`）
-
-## 运行
-
-不懂命令行？去 [Releases](https://github.com/SoilZhu/hunau-llm-proxy/releases) 下载安装包。
 
 ## 构建
 
