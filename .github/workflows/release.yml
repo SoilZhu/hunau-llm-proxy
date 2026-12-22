@@ -21,37 +21,49 @@ jobs:
             platform: linux
             arch: x64
             target: linux-x64
+            build_gui: true
           - os: ubuntu-24.04-arm
             platform: linux
             arch: arm64
             target: linux-arm64
+            build_gui: false
           - os: macos-15
             platform: macos
             arch: arm64
             target: macos-arm64
+            build_gui: true
           - os: macos-15-intel
             platform: macos
             arch: x64
             target: macos-x64
+            build_gui: true
           - os: windows-2022
             platform: windows
             arch: x64
             target: windows-x64
+            build_gui: true
           - os: windows-11-arm
             platform: windows
             arch: arm64
             target: windows-arm64
+            build_gui: false
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: subosito/flutter-action@v2
+        if: matrix.build_gui
         with:
           channel: stable
           cache: true
 
+      - uses: dart-lang/setup-dart@v1
+        if: "!matrix.build_gui"
+        with:
+          sdk: stable
+
       - name: Install Linux build dependencies
-        if: matrix.platform == 'linux'
+        if: matrix.platform == 'linux' && matrix.build_gui
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev
@@ -79,6 +91,7 @@ jobs:
           fi
 
       - name: Build GUI (flutter desktop)
+        if: matrix.build_gui
         shell: bash
         working-directory: gui
         run: |
@@ -87,6 +100,7 @@ jobs:
           flutter build ${{ matrix.platform }} --release
 
       - name: Package GUI
+        if: matrix.build_gui
         shell: bash
         run: |
           mkdir -p out
